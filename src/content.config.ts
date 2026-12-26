@@ -66,13 +66,13 @@ const chats = defineCollection({
   }),
 });
 
-// 라이브러리(자격증·수료증·상장): library/[slug].md + 같은 폴더의 이미지 → /library#[slug]
+// 라이브러리(자격증·수료증·상장·대회 참가): library/[slug].md + 같은 폴더의 이미지 → /library#[slug]
 const library = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/library' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      kind: z.enum(['자격증', '수료증', '상장']),
+      kind: z.enum(['자격증', '수료증', '상장', '대회 참가']),
       issuer: z.string(),
       date: z.coerce.date(),
       image: image(),

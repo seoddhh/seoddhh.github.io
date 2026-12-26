@@ -3,7 +3,7 @@ title: 2026 서울시 빅데이터 활용 경진대회 창업부문 최우수상
 kind: 상장
 issuer: 서울특별시
 date: 2026-07-06
-image: ./seoul-bigdata-2026.png
+image: ./seoul-bigdata-2026.jpg
 alt: 2026 서울시 빅데이터 활용 경진대회 수상 내역 확인서
 ---
 

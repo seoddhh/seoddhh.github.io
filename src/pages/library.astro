@@ -1,5 +1,5 @@
 ---
-// 라이브러리 (SPEC 3.10): 자격증·수료증·상장 이미지를 모아 보고, 누르면 라이트박스로 설명을 봅니다.
+// 라이브러리 (SPEC 3.10): 자격증·수료증·상장·대회 참가 이미지를 모아 보고, 누르면 라이트박스로 설명을 봅니다.
 // 원본 다운로드는 제공하지 않습니다.
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
@@ -7,7 +7,7 @@ import AppLayout from '../layouts/AppLayout.astro';
 import Icon from '../components/Icon.astro';
 import { getLibrary } from '../lib/content';
 
-const KINDS = ['자격증', '수료증', '상장'] as const;
+const KINDS = ['자격증', '수료증', '상장', '대회 참가'] as const;
 
 const items = await Promise.all(
   (await getLibrary()).map(async (item) => ({ ...item, Content: (await render(item)).Content })),
@@ -17,7 +17,7 @@ const kinds = KINDS.filter((kind) => items.some((item) => item.data.kind === kin
 const formatDate = (date: Date) => `${date.getFullYear()}. ${String(date.getMonth() + 1).padStart(2, '0')}`;
 ---
 
-<AppLayout title="라이브러리" description="자격증, 수료증, 상장을 모아 둔 곳입니다.">
+<AppLayout title="라이브러리" description="자격증, 수료증, 상장, 대회 참가 기록을 모아 둔 곳입니다.">
   <p slot="header" class="truncate text-sm">라이브러리</p>
 
   <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-16 md:pt-12">
@@ -27,7 +27,7 @@ const formatDate = (date: Date) => `${date.getFullYear()}. ${String(date.getMont
       </span>
       <h1 class="text-2xl font-semibold tracking-tight">라이브러리</h1>
     </div>
-    <p class="mt-4 leading-relaxed text-fg-muted">자격증, 수료증, 상장을 모아 둔 곳입니다. 이미지를 누르면 설명을 볼 수 있어요.</p>
+    <p class="mt-4 leading-relaxed text-fg-muted">자격증, 수료증, 상장, 대회 참가 기록을 모아 둔 곳입니다. 이미지를 누르면 설명을 볼 수 있어요.</p>
 
     {items.length === 0 ? (
       <p class="mt-10 text-sm text-fg-subtle">아직 등록된 항목이 없습니다.</p>
